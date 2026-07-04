@@ -16,7 +16,7 @@
     display: none;
   }
 
-  /* Snappy drawer ease — fast in, smooth stop (iOS-style) */
+  /* Snappy drawer ease: fast in, smooth stop (iOS-style) */
   .ease-drawer {
     transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
   }
@@ -39,14 +39,14 @@ input.date-themed {
 
 @layer base {
   :root {
-    --background: 210 40% 98%; /* #F8FAFC */
-    --foreground: 222 47% 11%; /* #0F172A */
+    --background: 60 17% 98%; /* #FAFAF8 warm off-white */
+    --foreground: 220 49% 8%; /* #0B1220 ink */
 
-    --card: 0 0% 100%; /* #FFFFFF */
-    --card-foreground: 222 47% 11%;
+    --card: 0 0% 100%; /* #FFFFFF pure white, sits visibly on the page */
+    --card-foreground: 220 49% 8%;
 
     --popover: 0 0% 100%; /* #FFFFFF */
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 220 49% 8%;
 
     --primary: 221 83% 53%; /* #2563EB */
     --primary-foreground: 0 0% 100%;
@@ -55,7 +55,7 @@ input.date-themed {
     --secondary-foreground: 210 40% 98%;
 
     --muted: 210 40% 96%; /* #F1F5F9 */
-    --muted-foreground: 215 19% 35%; /* #475569 */
+    --muted-foreground: 224 19% 35%; /* #475069 desaturated slate body text */
 
     --accent: 173 80% 40%; /* #14B8A6 */
     --accent-foreground: 0 0% 100%;
@@ -74,7 +74,7 @@ input.date-themed {
     --chart-5: 189 94% 43%; /* #06B6D4 */
 
     --status-draft: 210 40% 96%; /* #F1F5F9 */
-    --status-draft-foreground: 215 19% 35%; /* #475569 */
+    --status-draft-foreground: 224 19% 35%; /* #475069 */
 
     --status-pending: 48 100% 96%; /* #FFFBEB */
     --status-pending-foreground: 32 95% 44%; /* #D97706 */
@@ -87,6 +87,13 @@ input.date-themed {
 
     --status-cancelled: 214 32% 91%; /* #E2E8F0 */
     --status-cancelled-foreground: 215 16% 47%; /* #64748B */
+
+    --ink: 220 49% 8%; /* #0B1220, used for the dark positioning section and footer */
+    --ink-foreground: 220 13% 91%;
+
+    --tint-blue: 221 83% 53%;
+    --tint-teal: 173 80% 40%;
+    --tint-amber: 38 92% 50%;
 
     --radius: 0.875rem;
   }
@@ -154,7 +161,7 @@ input.date-themed {
 
 html {
   scroll-behavior: smooth;
-  /* Reserve scrollbar space permanently — prevents layout jitter on page transitions */
+  /* Reserve scrollbar space permanently, prevents layout jitter on page transitions */
   scrollbar-gutter: stable;
   /* Firefox thin scrollbar */
   scrollbar-width: thin;
@@ -175,4 +182,15 @@ html {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground) / 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

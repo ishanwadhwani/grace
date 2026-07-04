@@ -3,16 +3,16 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
+  "relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium tracking-tight transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] active:translate-y-px",
   {
     variants: {
       variant: {
         primary:
-          "bg-primary text-primary-foreground shadow-[0_1px_0_0_rgba(255,255,255,0.15)_inset,0_8px_20px_-8px_hsl(var(--primary)/0.65)] hover:shadow-[0_1px_0_0_rgba(255,255,255,0.15)_inset,0_10px_28px_-6px_hsl(var(--primary)/0.75)] hover:-translate-y-0.5 active:translate-y-0",
+          "bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_8px_24px_-6px_hsl(var(--primary)/0.4)] hover:-translate-y-px hover:brightness-[0.96] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_12px_28px_-6px_hsl(var(--primary)/0.45)] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_4px_12px_-6px_hsl(var(--primary)/0.4)]",
         ghost:
-          "text-foreground/80 hover:text-foreground hover:bg-foreground/[0.06]",
+          "text-muted-foreground hover:text-foreground hover:bg-primary/5",
         outline:
-          "border border-border text-foreground hover:bg-foreground/[0.04]",
+          "border border-border text-foreground hover:border-primary/30 hover:bg-primary/[0.04]",
       },
       size: {
         sm: "h-9 px-4",
