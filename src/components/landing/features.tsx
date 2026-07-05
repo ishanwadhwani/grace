@@ -1,5 +1,6 @@
 "use client";
 
+import type { ComponentType } from "react";
 import {
   FileCheck2,
   LineChart,
@@ -10,43 +11,13 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/landing/reveal";
+import { ScreenshotFrame } from "@/components/landing/screenshot-frame";
 
 function inr(n: number) {
   return `₹${n.toLocaleString("en-IN")}`;
 }
 
-/* ---------- mini visuals, one per feature ---------- */
-
-function ForecastVisual() {
-  const bars = [
-    { h: 34, kind: "actual" },
-    { h: 48, kind: "actual" },
-    { h: 42, kind: "actual" },
-    { h: 60, kind: "actual" },
-    { h: 52, kind: "projected" },
-    { h: 70, kind: "projected" },
-    { h: 64, kind: "projected" },
-    { h: 84, kind: "projected" },
-  ];
-  return (
-    <div className="flex h-full items-end gap-2 px-1">
-      {bars.map((bar, i) => (
-        <div
-          key={i}
-          className="flex-1 rounded-t-md"
-          style={{
-            height: `${bar.h}%`,
-            background:
-              bar.kind === "actual"
-                ? "hsl(var(--primary))"
-                : "repeating-linear-gradient(45deg, hsl(var(--chart-2)) 0px, hsl(var(--chart-2)) 3px, hsl(var(--chart-2) / 0.15) 3px, hsl(var(--chart-2) / 0.15) 6px)",
-            opacity: bar.kind === "actual" ? 0.9 : 0.85,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
+/* ---------- recreated vignettes for cells without a screenshot ---------- */
 
 function ReliabilityVisual() {
   const clients = [
@@ -55,7 +26,7 @@ function ReliabilityVisual() {
     { name: "Kalyani Industries", score: "D", pct: 38, tone: "overdue", amount: 41200 },
   ];
   return (
-    <div className="flex flex-col gap-3 px-1">
+    <div className="flex flex-col justify-center gap-3 px-1">
       {clients.map((c) => (
         <div key={c.name} className="flex items-center gap-3">
           <span
@@ -68,7 +39,7 @@ function ReliabilityVisual() {
           >
             {c.score}
           </span>
-          <span className="w-28 truncate text-[12px] text-foreground">{c.name}</span>
+          <span className="w-24 truncate text-[12px] text-foreground sm:w-28">{c.name}</span>
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
             <div
               className={cn(
@@ -80,71 +51,11 @@ function ReliabilityVisual() {
               style={{ width: `${c.pct}%` }}
             />
           </div>
-          <span className="w-20 shrink-0 text-right text-[11px] tabular-nums text-muted-foreground">
+          <span className="hidden w-20 shrink-0 text-right text-[11px] tabular-nums text-muted-foreground sm:block">
             {inr(c.amount)}
           </span>
         </div>
       ))}
-    </div>
-  );
-}
-
-function InvoiceVisual() {
-  return (
-    <div className="flex h-full flex-col justify-between px-1 text-[11px]">
-      <div className="flex items-center justify-between">
-        <span className="font-medium tabular-nums text-foreground">INV-0847</span>
-        <span className="rounded-full bg-status-paid px-2 py-0.5 text-[10px] font-medium text-status-paid-foreground">
-          Paid
-        </span>
-      </div>
-      <div className="mt-2 space-y-1 border-t border-dashed border-border pt-2 text-muted-foreground">
-        <div className="flex justify-between">
-          <span>Taxable value</span>
-          <span className="tabular-nums">{inr(84000)}</span>
-        </div>
-        <div className="flex justify-between">
-          <span>CGST + SGST (18%)</span>
-          <span className="tabular-nums">{inr(15120)}</span>
-        </div>
-        <div className="flex justify-between font-medium text-foreground">
-          <span>Total</span>
-          <span className="tabular-nums">{inr(99120)}</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function LedgerVisual() {
-  return (
-    <div className="grid h-full grid-cols-2 gap-3 px-1 text-[11px]">
-      <div>
-        <div className="mb-1.5 font-medium text-muted-foreground">Receivable</div>
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between rounded-md bg-status-overdue px-2 py-1">
-            <span className="text-status-overdue-foreground">Aarav Textiles</span>
-            <span className="tabular-nums text-status-overdue-foreground">{inr(42000)}</span>
-          </div>
-          <div className="flex items-center justify-between rounded-md bg-status-pending px-2 py-1">
-            <span className="text-status-pending-foreground">Vantage Traders</span>
-            <span className="tabular-nums text-status-pending-foreground">{inr(18000)}</span>
-          </div>
-        </div>
-      </div>
-      <div>
-        <div className="mb-1.5 font-medium text-muted-foreground">Payable</div>
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between rounded-md bg-muted px-2 py-1">
-            <span className="text-muted-foreground">AWS India</span>
-            <span className="tabular-nums text-muted-foreground">{inr(9400)}</span>
-          </div>
-          <div className="flex items-center justify-between rounded-md bg-muted px-2 py-1">
-            <span className="text-muted-foreground">Office lease</span>
-            <span className="tabular-nums text-muted-foreground">{inr(30000)}</span>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
@@ -157,7 +68,7 @@ function TeamVisual() {
     { i: "K", role: "Kavya Iyer, Viewer" },
   ];
   return (
-    <div className="grid h-full grid-cols-2 gap-x-4 gap-y-2.5 px-1">
+    <div className="grid h-full grid-cols-1 content-center gap-2.5 px-1 sm:grid-cols-2 sm:gap-x-4">
       {roles.map((r) => (
         <div key={r.i} className="flex items-center gap-2">
           <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[10px] font-semibold text-primary">
@@ -193,68 +104,94 @@ function ReportsVisual() {
 
 /* ---------- feature data ---------- */
 
-const features = [
+type Shot = { src: string; alt: string; width: number; height: number };
+
+type Feature = {
+  icon: ComponentType<{ className?: string; strokeWidth?: number }>;
+  title: string;
+  body: string;
+  tag?: string;
+  span: string;
+  tint: string;
+  shot?: Shot;
+  visual?: ComponentType;
+  visualHeight?: string;
+};
+
+const features: Feature[] = [
   {
     icon: LineChart,
     title: "Cashflow forecasting",
     body: "See your cash position 30, 60, and 90 days out, including recurring bills, payroll, and GST.",
     tag: "Your edge",
-    visual: ForecastVisual,
     span: "sm:col-span-2",
     tint: "bg-tint-blue/5",
-    vignetteHeight: "h-48 sm:h-56",
+    shot: {
+      src: "/screenshots/cashflow.png",
+      alt: "Cashflow forecast chart projecting cash position over the next 90 days",
+      width: 1607,
+      height: 702,
+    },
   },
   {
     icon: ShieldCheck,
     title: "Client reliability scoring",
     body: "Know which clients actually pay on time, and which to chase first.",
     tag: "Distinctive",
-    visual: ReliabilityVisual,
     span: "sm:col-span-2",
     tint: "bg-tint-teal/5",
-    vignetteHeight: "h-32",
+    visual: ReliabilityVisual,
+    visualHeight: "min-h-36",
   },
   {
     icon: FileCheck2,
     title: "GST-compliant invoicing",
-    body: "Proper GST invoices, HSN summaries, and output-vs-input GST, ready for your CA.",
-    visual: InvoiceVisual,
-    span: "sm:col-span-1",
+    body: "Proper GST invoices, HSN summaries, and output vs input GST, ready for your CA.",
+    span: "sm:col-span-2",
     tint: "bg-tint-amber/5",
-    vignetteHeight: "h-28",
+    shot: {
+      src: "/screenshots/gst-report.png",
+      alt: "GST summary report showing output and input GST breakdown by tax rate",
+      width: 1622,
+      height: 676,
+    },
   },
   {
     icon: Wallet,
     title: "Receivables and payables",
-    body: "Who owes you, who you owe, and what's overdue, at a glance.",
-    visual: LedgerVisual,
-    span: "sm:col-span-1",
+    body: "Who owes you, who you owe, and what is overdue, at a glance.",
+    span: "sm:col-span-2",
     tint: "bg-tint-blue/5",
-    vignetteHeight: "h-28",
+    shot: {
+      src: "/screenshots/dashboard.png",
+      alt: "Dashboard listing outstanding receivables and payables with due dates",
+      width: 1592,
+      height: 847,
+    },
   },
   {
     icon: UsersRound,
     title: "Team roles and permissions",
     body: "Give your team the right access: accountant, editor, viewer.",
-    visual: TeamVisual,
     span: "sm:col-span-2",
     tint: "bg-tint-teal/5",
-    vignetteHeight: "h-24",
+    visual: TeamVisual,
+    visualHeight: "min-h-28",
   },
   {
     icon: Sparkles,
     title: "Reports that mean something",
     body: "Business health, GST summary, vendor spending: the numbers that drive decisions.",
-    visual: ReportsVisual,
-    span: "sm:col-span-4",
+    span: "sm:col-span-2",
     tint: "bg-tint-amber/5",
-    vignetteHeight: "h-24",
+    visual: ReportsVisual,
+    visualHeight: "min-h-28",
   },
 ];
 
 export function Features() {
   return (
-    <section id="features" aria-label="Features" className="py-24 sm:py-32">
+    <section id="features" aria-label="Features" className="scroll-mt-16 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-medium uppercase tracking-widest text-primary">
@@ -266,39 +203,63 @@ export function Features() {
         </Reveal>
 
         <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-4">
-          {features.map((f, i) => (
-            <Reveal
-              key={f.title}
-              index={i % 3}
-              className={cn(
-                "flex cursor-default flex-col rounded-2xl border border-border p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/[0.06]",
-                f.tint,
-                f.span
-              )}
-            >
-              <div className="flex items-start justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <f.icon className="h-5 w-5" strokeWidth={2} />
-                </span>
-                {f.tag && (
-                  <span className="rounded-full bg-accent/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-accent">
-                    {f.tag}
-                  </span>
+          {features.map((f, i) => {
+            const Visual = f.visual;
+            return (
+              <Reveal
+                key={f.title}
+                index={i % 3}
+                className={cn(
+                  "flex cursor-default flex-col rounded-2xl border border-border p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/6",
+                  f.tint,
+                  f.span
                 )}
-              </div>
+              >
+                <div className="flex items-start justify-between">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <f.icon className="h-5 w-5" strokeWidth={2} />
+                  </span>
+                  {f.tag && (
+                    <span className="rounded-full bg-accent/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-accent">
+                      {f.tag}
+                    </span>
+                  )}
+                </div>
 
-              <h3 className="mt-4 font-display text-lg font-semibold tracking-[-0.01em] text-foreground">
-                {f.title}
-              </h3>
-              <p className="mt-1.5 text-sm leading-[1.6] text-muted-foreground">
-                {f.body}
-              </p>
+                <h3 className="mt-4 font-display text-lg font-semibold tracking-[-0.01em] text-foreground">
+                  {f.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-[1.6] text-muted-foreground">
+                  {f.body}
+                </p>
 
-              <div className={cn("mt-5 rounded-xl border border-border bg-background/70 p-3", f.vignetteHeight)}>
-                <f.visual />
-              </div>
-            </Reveal>
-          ))}
+                <div className="mt-5 flex flex-1 flex-col justify-end">
+                  {f.shot ? (
+                    <ScreenshotFrame
+                      src={f.shot.src}
+                      alt={f.shot.alt}
+                      width={f.shot.width}
+                      height={f.shot.height}
+                      sizes="(max-width: 768px) 100vw, 44vw"
+                    />
+                  ) : (
+                    Visual && (
+                      <div
+                        className={cn(
+                          "flex flex-1 items-center rounded-xl border border-border bg-background/70 p-4",
+                          f.visualHeight
+                        )}
+                      >
+                        <div className="w-full">
+                          <Visual />
+                        </div>
+                      </div>
+                    )
+                  )}
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

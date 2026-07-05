@@ -26,7 +26,7 @@ export function HowItWorks() {
     <section
       id="how-it-works"
       aria-label="How it works"
-      className="border-y border-border bg-card/40 py-24 sm:py-32"
+      className="scroll-mt-16 border-y border-border bg-card/40 py-24 sm:py-32"
     >
       <div className="mx-auto max-w-5xl px-6">
         <Reveal className="mx-auto max-w-2xl text-center">

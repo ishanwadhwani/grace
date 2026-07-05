@@ -5,7 +5,7 @@ import { Reveal } from "@/components/landing/reveal";
 
 export function Differentiation() {
   return (
-    <section aria-label="Why CashFlow Command" className="bg-ink py-24 sm:py-32">
+    <section id="why-us" aria-label="Why CashFlow Command" className="scroll-mt-16 bg-ink py-24 sm:py-32">
       <div className="mx-auto max-w-3xl px-6 text-center">
         <Reveal>
           <span className="text-xs font-medium uppercase tracking-widest text-primary">

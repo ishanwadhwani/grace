@@ -1,24 +1,30 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
 import { Reveal } from "@/components/landing/reveal";
+import { WaitlistForm } from "@/components/landing/waitlist-form";
 
 export function FinalCta() {
   return (
-    <section aria-label="Get started" className="bg-primary/6 py-20 sm:py-24">
-      <Reveal className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-6 text-center">
-        <h2 className="text-balance font-display text-2xl font-semibold tracking-[-0.02em] text-foreground sm:text-3xl">
-          Stop finding out about late payments after the fact.
-        </h2>
-        <a
-          href="https://app.cashflowcommand.com/signup"
-          className={buttonVariants({ variant: "primary", size: "lg", className: "group" })}
-        >
-          Start free
-          <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
-        </a>
-      </Reveal>
+    <section
+      id="waitlist"
+      aria-label="Join the waitlist"
+      className="scroll-mt-20 bg-primary/6 py-24 sm:py-28"
+    >
+      <div className="mx-auto grid max-w-5xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
+        <Reveal>
+          <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.02em] text-foreground sm:text-4xl">
+            Stop finding out about late payments after the fact.
+          </h2>
+          <p className="mt-4 max-w-[46ch] text-balance text-base leading-[1.6] text-muted-foreground">
+            Join the waitlist and we will bring you on as we onboard teams,
+            a few each week. It takes thirty seconds.
+          </p>
+        </Reveal>
+
+        <Reveal index={1}>
+          <WaitlistForm />
+        </Reveal>
+      </div>
     </section>
   );
 }

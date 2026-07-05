@@ -7,7 +7,8 @@ import { buttonVariants } from "@/components/ui/button";
 const links = [
   { href: "#features", label: "Features" },
   { href: "#how-it-works", label: "How it works" },
-  { href: "#pricing", label: "Pricing" },
+  { href: "#why-us", label: "Why us" },
+  { href: "#faq", label: "FAQ" },
 ];
 
 export function Navbar() {
@@ -29,14 +30,21 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-6">
-        <a href="#top" className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Waves className="h-4 w-4" strokeWidth={2.5} />
+        <div className="flex items-center gap-3">
+          <a href="#top" className="flex items-center gap-2">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+              <Waves className="h-4 w-4" strokeWidth={2.5} />
+            </span>
+            <span className="font-display text-[15px] font-semibold tracking-tight text-foreground">
+              CashFlow Command
+            </span>
+          </a>
+
+          <span className="hidden items-center gap-1.5 rounded-full bg-accent/10 px-2.5 py-1 text-[11px] font-medium text-ink sm:inline-flex">
+            <span className="live-dot h-1.5 w-1.5 rounded-full bg-accent" />
+            Onboarding teams weekly
           </span>
-          <span className="font-display text-[15px] font-semibold tracking-tight text-foreground">
-            CashFlow Command
-          </span>
-        </a>
+        </div>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
           {links.map((link) => (
@@ -50,20 +58,12 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <a
-            href="https://app.cashflowcommand.com/login"
-            className={buttonVariants({ variant: "ghost", size: "sm" })}
-          >
-            Login
-          </a>
-          <a
-            href="https://app.cashflowcommand.com/signup"
-            className={buttonVariants({ variant: "primary", size: "sm" })}
-          >
-            Get started
-          </a>
-        </div>
+        <a
+          href="#waitlist"
+          className={buttonVariants({ variant: "primary", size: "sm" })}
+        >
+          Join the waitlist
+        </a>
       </div>
     </header>
   );
