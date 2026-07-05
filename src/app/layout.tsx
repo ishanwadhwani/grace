@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
+import { LightboxProvider } from "@/components/landing/lightbox";
 
 const display = Bricolage_Grotesque({
   variable: "--font-display",
@@ -29,7 +30,9 @@ export default function RootLayout({
       lang="en"
       className={`${display.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        <LightboxProvider>{children}</LightboxProvider>
+      </body>
     </html>
   );
 }

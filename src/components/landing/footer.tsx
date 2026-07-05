@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { BookOpen, Mail, Waves } from "lucide-react";
+import { BookOpen, Mail, Sparkles, Waves } from "lucide-react";
 
 const navLinks = [
   { href: "#features", label: "Features" },
@@ -45,7 +45,7 @@ const builtBy: {
   {
     href: "mailto:workforishanwadhwani@gmail.com",
     label: "Email",
-    display: "workforishanwadhwani@gmail.com",
+    display: "Email",
     icon: Mail,
     external: false,
   },
@@ -72,7 +72,7 @@ export function Footer() {
 
         <nav aria-label="Footer" className="flex flex-col gap-3">
           <span className="text-xs font-semibold uppercase tracking-widest text-ink-foreground/40">
-            Product
+            Links
           </span>
           {navLinks.map((link) => (
             <a
@@ -86,8 +86,14 @@ export function Footer() {
         </nav>
 
         <div className="flex flex-col gap-3">
-          <span className="text-xs font-semibold uppercase tracking-widest text-ink-foreground/40">
-            Built by Ishan Wadhwani
+          <span className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold uppercase tracking-widest text-ink-foreground/40">
+              Built by Ishan Wadhwani
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full border border-accent/25 bg-accent/10 px-2 py-0.5 text-[10px] font-medium text-accent">
+              <Sparkles className="h-3 w-3" />
+              vibe coded
+            </span>
           </span>
           {builtBy.map((item) => (
             <a
